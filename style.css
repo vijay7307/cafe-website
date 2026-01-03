@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #141414, #0a0a0a);
+    color: #e8e6e3;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 215, 130, 0.15);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #f5c77a;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(90deg, #f5c77a, transparent);
+}
+
+header a {
+    color: #e8e6e3;
+    margin-left: 24px;
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+}
+
+header a:hover {
+    color: #f5c77a;
+}
+
+/* HERO */
+.hero {
+    height: 95vh;
+    background:
+        linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+        url("https://source.unsplash.com/1600x900/?luxury,cafe") center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    color: #f5c77a;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    margin-top: 12px;
+    font-size: 1.1rem;
+    opacity: 0.85;
+}
+
+/* BUTTONS */
+.hero-btns {
+    margin-top: 30px;
+}
+
+.hero-btns a {
+    padding: 12px 32px;
+    margin: 10px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+}
+
+.hero-btns a:first-child {
+    background: linear-gradient(135deg, #f5c77a, #c89b3c);
+    color: #0a0a0a;
+}
+
+.hero-btns a:first-child:hover {
+    box-shadow: 0 0 25px rgba(245, 199, 122, 0.4);
+}
+
+.hero-btns .outline {
+    border: 1px solid #f5c77a;
+    color: #f5c77a;
+}
+
+.hero-btns .outline:hover {
+    background: #f5c77a;
+    color: #0a0a0a;
+}
+
+/* SECTIONS */
+.menu, .about, .gallery, .contact {
+    padding: 90px 70px;
+    text-align: center;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: #f5c77a;
+    margin-bottom: 30px;
+}
+
+/* MENU */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.menu-card {
+    background: linear-gradient(145deg, #0f0f0f, #161616);
+    border: 1px solid rgba(255, 215, 130, 0.15);
+    padding: 35px;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.menu-card h3 {
+    color: #f5c77a;
+    margin-bottom: 10px;
+}
+
+.menu-card span {
+    display: block;
+    margin-top: 10px;
+    color: #c89b3c;
+}
+
+.menu-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 40px rgba(0,0,0,0.8);
+}
+
+/* image opening */
+.image-wrapper {
+    height: 0; /* Hidden by default */
+    overflow: hidden;
+    transition: height 0.4s ease-in-out; /* Smooth expansion */
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 250px; /* Desired height when expanded */
+    object-fit: cover; /* Prevents stretching */
+}
+
+/* State when the card is clicked */
+.menu-card.expanded .image-wrapper {
+    height: 250px; /* Expands to show image */
+}
+
+
+/* ABOUT */
+.about p {
+    max-width: 720px;
+    margin: auto;
+    line-height: 1.8;
+    opacity: 0.85;
+}
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    border-radius: 18px;
+    filter: brightness(0.85);
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    filter: brightness(1);
+    transform: scale(1.03);
+}
+
+/* CONTACT */
+.contact p {
+    margin: 10px 0;
+    opacity: 0.85;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #070707;
+    border-top: 1px solid rgba(255, 215, 130, 0.1);
+    color: #aaa;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #f5c77a, #c89b3c);
+    color: #0a0a0a;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(245,199,122,0.4);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+    header {
+        padding: 14px 20px;
+        flex-direction: column;
+    }
+
+    nav {
+        margin-top: 10px;
+    }
+
+    header a {
+        margin: 0 10px;
+        font-size: 0.85rem;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+        letter-spacing: 1px;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    .hero-btns a {
+        padding: 10px 24px;
+        font-size: 0.8rem;
+    }
+
+    .menu, .about, .gallery, .contact {
+        padding: 70px 25px;
+        align-items: center;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+    }
+
+    .menu-card {
+        padding: 25px;
+    }
+}
